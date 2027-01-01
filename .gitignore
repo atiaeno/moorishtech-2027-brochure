@@ -1,0 +1,10 @@
+# © Atia Hegazy — atiaeno.com
+*.log
+*.out.txt
+.build.html
+__pycache__/
+.env*
+.claude/
+.playwright-mcp/
+Thumbs.db
+Desktop.ini
