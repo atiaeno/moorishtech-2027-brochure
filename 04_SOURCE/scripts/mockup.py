@@ -3,7 +3,7 @@
 # Usage: python mockup.py <main|steps> <out.png> <Exterior.png> <Interior.png> [samples] [scale]
 import bpy,sys,math,os
 from mathutils import Vector
-SUN='--sun' in sys.argv
+SUN='--sun' in sys.argv or '--sage' in sys.argv
 mode,out,ext,inn=sys.argv[1],*map(os.path.abspath,sys.argv[2:5]); SPP=int(sys.argv[5]); SC=float(sys.argv[6])
 bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene; C=bpy.context.collection
 def paper(path):
@@ -33,7 +33,7 @@ w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True; w.node_tree.nodes['Back
 pts=[(-60,0),(22,0)]+[(22+18*math.sin(t),18-18*math.cos(t)) for t in [math.pi/2*i/24 for i in range(1,25)]]+[(40,90)]
 me=bpy.data.meshes.new('f'); me.from_pydata([(x,p[0],p[1]) for p in pts for x in(-120,120)],[],[(2*i,2*i+1,2*i+3,2*i+2) for i in range(len(pts)-1)]); me.update()
 for p in me.polygons: p.use_smooth=True
-fm=bpy.data.materials.new('f'); fm.use_nodes=True; fm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(1,.56,.06,1) if SUN else (.045,.022,.012,1) if '--night' in sys.argv else (.78,.5,.3,1) if '--warm' in sys.argv else (.36,.55,.55,1); fm.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.8
+fm=bpy.data.materials.new('f'); fm.use_nodes=True; fm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.36,.46,.27,1) if '--sage' in sys.argv else (1,.56,.06,1) if SUN else (.045,.022,.012,1) if '--night' in sys.argv else (.78,.5,.3,1) if '--warm' in sys.argv else (.36,.55,.55,1); fm.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.8
 me.materials.append(fm); C.objects.link(bpy.data.objects.new('f',me))
 area((-26,-30,40),(0,0,8),18,14000); area((34,-22,20),(0,0,8),16,4200,(.9,1,1))
 if mode=='main':

@@ -65,7 +65,8 @@ Many good shops can't be found online. So the cover shows one hiding under a bed
 
 | Folder | What is inside |
 | --- | --- |
-| [`08_MOCKUP`](08_MOCKUP) | The ghost shop: latest design, artwork and source |
+| [`09_MOCKUP`](09_MOCKUP) | The small magazine, «صنعتك زوينة، خسارة تبقى مخبية.»: newest design. The people in its photos are AI-generated |
+| [`08_MOCKUP`](08_MOCKUP) | The ghost shop: design, artwork and source |
 | [`07_MOCKUP`](07_MOCKUP) | The shutter |
 | [`06_ORANGE_MOCKUP`](06_ORANGE_MOCKUP) | Orange layout |
 | [`01_PRINT`](01_PRINT), [`02_DIGITAL`](02_DIGITAL), [`03_MOCKUP`](03_MOCKUP), [`05_QA`](05_QA) | First version: print PDF, digital files, mockups and checks |
